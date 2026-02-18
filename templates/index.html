@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Digital Ration System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<h1>Digital Ration Distribution</h1>
+
+<form action="/add" method="POST">
+    <input type="text" name="card" placeholder="Ration Card No" required>
+    <input type="number" name="rice" placeholder="Rice (kg)" required>
+    <input type="number" name="wheat" placeholder="Wheat (kg)" required>
+    <button type="submit">Distribute</button>
+</form>
+
+<br>
+
+<a href="/sync">
+    <button>Auto Sync</button>
+</a>
+
+<h2>Distribution Records</h2>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>Card</th>
+        <th>Rice</th>
+        <th>Wheat</th>
+        <th>Date</th>
+        <th>Synced</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row[0] }}</td>
+        <td>{{ row[1] }}</td>
+        <td>{{ row[2] }}</td>
+        <td>{{ row[3] }}</td>
+        <td>{{ row[4] }}</td>
+        <td>
+            {% if row[5] == 1 %}
+                ✅ Yes
+            {% else %}
+                ❌ No
+            {% endif %}
+        </td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
